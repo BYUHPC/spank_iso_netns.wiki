@@ -20,7 +20,8 @@ Install the setup script and modify it if needed.  It includes some example code
 
 Other things to install:
 * node.js (needed for the included HTTP proxy, if you choose to use that)
-* socat (needed for outbound "proxies" other than the HTTP proxy)
+* socat **>= 1.8.0** (needed for outbound "proxies" other than the HTTP proxy)
+  * If you have RHEL 9.4 or Debian 12 or earlier, socat is not new enough.  You must install a version with `ACCEPT-FD` support.  Anything in 1.8.x or newer should do.
 
 ## How to Use From sbatch
 
@@ -196,3 +197,21 @@ The plugin handles privilege management by:
 1. Running setup script with appropriate privileges
 1. Dropping privileges when executing user-context tasks
 1. Managing capabilities to ensure isolation
+
+## Testing
+
+To test if it's working, submit a job to request a certain number of listeners.  Inside the job, run `ip addr`, `ip route`, etc.  `ip addr` should only show interface `lo` and `ip route` should be empty.  You can also run the following to test the listeners.
+
+Inside the job:
+```
+computenode$ echo $SPANK_ISO_NETNS_LISTENING_PORT_0 
+48781
+computenode$ socat ACCEPT-FD:$SPANK_ISO_NETNS_LISTENING_FD_0 STDIO
+```
+
+Outside the job (different host, same host, or wherever):
+```
+loginnode$ nc computenode 48781
+```
+
+Once both sessions are ready, type `hello` into one of the sessions.  If it's working, `hello` should show up on the other end.  If socat complains about `ACCEPT-FD` not being a valid parameter, you need a newer socat.
