@@ -16,7 +16,7 @@ Install the .so file in your Slurm library directory (or anywhere else, if you w
 optional /path/to/your/slurm/spank_iso_netns.so setup_script=/path/to/your/spank_iso_netns/setup_script
 ```
 
-Install the setup script and modify it if needed.  It includes some example code for a `veth` pair that can be removed (and _should_ be removed if you're not using it).
+Install the setup script and modify it if needed.  It includes some example code for a `veth` pair that is commented out since it is not well tested and may not be desirable.
 
 Other things to install:
 * node.js (needed for the included HTTP proxy, if you choose to use that)
