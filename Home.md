@@ -164,7 +164,7 @@ What this does may be confusing, but it's just the opposite direction of the lis
 
 socat only makes connections to a specific IP and port.  What's fun is that socat is also _listening_ on the target IP and port using that file descriptor that was opened in the inner namespace.
 
-When you need to talk to 10.0.0.1:443:443 from inside the namespace, simply talk to 10.0.0.1:443.  That's where socat's listening file descriptor is listening.  When socat proxies the connection, it then talks out from _outside_ that namespace to 10.0.0.1:443.  This makes it so you don't have to do any mapping.  This trick works because of `ip route add local 0.0.0.0/0 dev lo` being run in the setup script so that the kernel responds on all IPv4 IP addresses.
+When you need to talk to 10.0.0.1:443 from inside the namespace, simply talk to 10.0.0.1:443.  That's where socat's listening file descriptor is listening.  When socat proxies the connection, it then talks out from _outside_ that namespace to 10.0.0.1:443.  This makes it so you don't have to do any mapping.  This trick works because of `ip route add local 0.0.0.0/0 dev lo` being run in the setup script so that the kernel responds on all IPv4 IP addresses.
 
 It's also worth noting that we run `sysctl -w net.ipv4.ip_unprivileged_port_start=0` inside the inner namespace so that (ONLY in the namespace) unprivileged processes can listen to any port.  That also helps for programs like smbd so that they can listen on well-known ports.
 
