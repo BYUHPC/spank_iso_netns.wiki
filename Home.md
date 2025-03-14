@@ -170,7 +170,7 @@ It's also worth noting that we run `sysctl -w net.ipv4.ip_unprivileged_port_star
 
 ### HTTP Proxy (For Outbound Connections)
 
-In addition to the proxy approach above, there is also a simple HTTP proxy.  [Tinyproxy](https://tinyproxy.github.io/) seems like a good proxy for this purpose, but it does not support passing in a file descriptor at the time of this writing.  It would probably be relatively easy to add this support, but an LLM was quicker.  The problem with proxies is that there are several good but complicated ones that would work, and there are thousands of simple ones online.  Finding a decent one that also supported listening on an existing file descriptor proved to be difficult.  An LLM was easy.
+In addition to the proxy approach above, there is also a simple HTTP proxy.  [Tinyproxy](https://tinyproxy.github.io/) seems like a good proxy for this purpose, but it does not support passing in a file descriptor at the time of this writing.  It would probably be relatively easy to add this support, but an LLM was quicker.  The problem with proxies is that there are several good but complicated ones that would work, and there are thousands of simple ones online.  Finding a decent one that also supported listening on an existing file descriptor exhausted my relatively long attention span.  An LLM was easy.
 
 The included node.js HTTP proxy was 100% written with an LLM.  It is also not well-tested at the moment.  Buyer beware.
 
