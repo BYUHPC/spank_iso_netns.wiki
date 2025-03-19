@@ -1,5 +1,3 @@
-# This document is WIP and is very incomplete
-
 # spank_iso_netns - Create an Isolated Network Namespace for Slurm Jobs
 ## Overview
 spank_iso_netns.c is a [SPANK plugin](https://slurm.schedmd.com/spank.html) that provides network namespace isolation for [Slurm](https://slurm.schedmd.com) jobs. This plugin creates a separate network namespace for a job, enabling isolated network environments with custom configurations while maintaining controlled communication channels with the outside world.
